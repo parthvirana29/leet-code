@@ -5,18 +5,19 @@ public:
         map<string,int> sorted_map;
         vector <vector<string>> result;
 
-        for (int i = 0; i < strs.size(); i++){
-
-            string sorted_str = strs[i];
+        for (string& s: strs) {
+            string sorted_str = s;
             sort(sorted_str.begin(), sorted_str.end());
+
             auto it = sorted_map.find(sorted_str);
             if (it != sorted_map.end()){
                 int idx = it -> second;
-                result[idx].push_back(strs[i]);
+                result[idx].push_back(move(s));
             }
             else {
-                result.push_back({strs[i]});
-                sorted_map[sorted_str] = result.size()-1;
+                sorted_map[sorted_str] = result.size();
+                result.push_back({move(s)});
+                
             }
 
         }
